@@ -25,18 +25,22 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from equipe where user_id = auth.uid() and admin);
 $$;
 
--- Troca a regra "qualquer logado pode tudo" por "só a equipe pode tudo".
-do $$
-declare
-  t text;
-begin
-  foreach t in array array['profissionais', 'servicos', 'servico_profissional', 'tabelas_preco',
-                           'tabela_preco_profissional', 'itens_preco', 'fotos', 'pedidos', 'bloqueios']
-  loop
-    execute format('drop policy if exists equipe_tudo on %I', t);
-    execute format('create policy equipe_tudo on %I for all to authenticated using (eh_equipe()) with check (eh_equipe())', t);
-  end loop;
-end $$;
+-- Só a equipe pode alterar o conteúdo (uma regra por tabela).
+-- using = quais linhas pode ver/alterar; with check = o que pode gravar.
+drop policy if exists equipe_tudo on profissionais;
+create policy equipe_tudo on profissionais for all to authenticated using (eh_equipe()) with check (eh_equipe());
+drop policy if exists equipe_tudo on servicos;
+create policy equipe_tudo on servicos for all to authenticated using (eh_equipe()) with check (eh_equipe());
+drop policy if exists equipe_tudo on servico_profissional;
+create policy equipe_tudo on servico_profissional for all to authenticated using (eh_equipe()) with check (eh_equipe());
+drop policy if exists equipe_tudo on tabelas_preco;
+create policy equipe_tudo on tabelas_preco for all to authenticated using (eh_equipe()) with check (eh_equipe());
+drop policy if exists equipe_tudo on tabela_preco_profissional;
+create policy equipe_tudo on tabela_preco_profissional for all to authenticated using (eh_equipe()) with check (eh_equipe());
+drop policy if exists equipe_tudo on itens_preco;
+create policy equipe_tudo on itens_preco for all to authenticated using (eh_equipe()) with check (eh_equipe());
+drop policy if exists equipe_tudo on fotos;
+create policy equipe_tudo on fotos for all to authenticated using (eh_equipe()) with check (eh_equipe());
 
 -- A equipe se vê; só admin altera (o painel usa a chave secreta para criar contas).
 alter table equipe enable row level security;

@@ -18,7 +18,7 @@ export async function middleware(req: NextRequest) {
   });
 
   const { data } = await db.auth.getUser();
-  const rotaLivre = req.nextUrl.pathname.startsWith("/painel/entrar") || req.nextUrl.pathname.startsWith("/painel/primeiro-acesso");
+  const rotaLivre = req.nextUrl.pathname.startsWith("/painel/entrar"); // a tela de login abre sem login
   if (!data.user && !rotaLivre) {
     return NextResponse.redirect(new URL("/painel/entrar", req.url));
   }

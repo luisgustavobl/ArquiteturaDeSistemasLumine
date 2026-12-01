@@ -1,4 +1,4 @@
-// Regras de usuário e senha do painel, usadas no primeiro acesso e no comando `npm run usuarios`.
+// Regras de usuário e senha do painel, usadas no login e no comando `npm run usuarios`.
 
 /** Domínio usado quando a pessoa entra com um usuário curto ("gleicy") em vez de e-mail. */
 const DOMINIO_USUARIO = "equipe.lumine.app";

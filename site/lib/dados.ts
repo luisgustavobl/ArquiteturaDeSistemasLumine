@@ -30,14 +30,6 @@ const paraFoto = (f: LinhaFoto): Foto => ({
 });
 const numero = (v: string | null) => (v == null ? null : Number(v)); // numeric chega como texto
 
-/** Intercala as categorias da galeria para não ficarem todas as fotos de uma pessoa juntas. */
-function misturar<T>(lista: T[]): T[] {
-  return lista
-    .map((item, i) => ({ item, chave: (i * 7) % lista.length }))
-    .sort((a, b) => a.chave - b.chave)
-    .map((x) => x.item);
-}
-
 async function carregarDoBanco(): Promise<DadosSite> {
   const db = clientePublico();
   const [profs, servs, tabs, espaco] = await Promise.all([
@@ -68,10 +60,11 @@ async function carregarDoBanco(): Promise<DadosSite> {
     })),
   }));
   const fotosEspaco = espaco.data as LinhaFoto[];
-  const galeria: FotoGaleria[] = misturar([
+  // Galeria: fotos de cada profissional (na ordem do painel) e depois as do espaço.
+  const galeria: FotoGaleria[] = [
     ...linhasProf.flatMap((p) => p.fotos.filter((f) => f.na_galeria).map((f) => ({ ...paraFoto(f), categoria: p.id }))),
     ...fotosEspaco.filter((f) => f.na_galeria).map((f) => ({ ...paraFoto(f), categoria: "geral" })),
-  ]);
+  ];
   const fotosAbertura = [...linhasProf.flatMap((p) => p.fotos), ...fotosEspaco].filter((f) => f.na_abertura).map(paraFoto);
 
   return { profissionais, servicos, tabelas, fotosAbertura, galeria, origem: "banco" };
@@ -100,22 +93,36 @@ function carregarReserva(): DadosSite {
     })),
   }));
   const espaco = conteudo.fotosGerais.map(foto);
-  const galeria = misturar<FotoGaleria>([
+  const galeria: FotoGaleria[] = [
     ...profissionais.flatMap((p) => p.fotos.map((f) => ({ ...f, categoria: p.id }))),
     ...espaco.map((f) => ({ ...f, categoria: "geral" })),
-  ]);
+  ];
   return { profissionais, servicos, tabelas, fotosAbertura: espaco, galeria, origem: "reserva" };
 }
 
 /**
- * Dados da página inicial. Lê do Supabase; se o banco estiver fora do ar ou mal
- * configurado, registra o erro e usa o conteúdo estático para o site nunca cair.
+ * Busca o catálogo no microsserviço Python (pasta catalogo/), via REST.
+ * O serviço já devolve tudo no formato de DadosSite.
+ */
+async function carregarDoServico(url: string): Promise<DadosSite> {
+  const resposta = await fetch(`${url}/catalogo`, { next: { revalidate: 60 } });
+  if (!resposta.ok) throw new Error(`Serviço de catálogo respondeu ${resposta.status}`);
+  const dados = await resposta.json();
+  return { ...dados, origem: "servico" };
+}
+
+/**
+ * Dados da página inicial. Com CATALOGO_URL definida, pede ao microsserviço de
+ * catálogo; sem ela, lê direto do Supabase. Se falhar, registra o erro e usa o
+ * conteúdo estático para o site nunca cair.
  */
 export async function carregarSite(): Promise<DadosSite> {
+  const urlCatalogo = process.env.CATALOGO_URL;
   try {
+    if (urlCatalogo) return await carregarDoServico(urlCatalogo);
     return await carregarDoBanco();
   } catch (erro) {
-    console.error("[dados] Banco indisponível, usando conteúdo de reserva:", (erro as Error).message);
+    console.error("[dados] Catálogo indisponível, usando conteúdo de reserva:", (erro as Error).message);
     return carregarReserva();
   }
 }

@@ -1,0 +1,4 @@
+# Não vai para o container: ambiente local e chaves.
+.venv/
+__pycache__/
+.env

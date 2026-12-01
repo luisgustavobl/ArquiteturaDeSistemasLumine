@@ -60,7 +60,7 @@ export type DadosSite = {
   tabelas: TabelaPreco[];
   fotosAbertura: Foto[];
   galeria: FotoGaleria[];
-  origem: "banco" | "reserva"; // "reserva" = banco indisponível, usando content.ts
+  origem: "servico" | "banco" | "reserva"; // "servico" = microsserviço de catálogo; "reserva" = content.ts
 };
 
 /** Intervalo indisponível de um dia (pedido confirmado ou bloqueio). */

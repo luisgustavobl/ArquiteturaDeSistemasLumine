@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Entrar · Painel Luminé", robots: {
 export const dynamic = "force-dynamic";
 
 /** Confere o banco antes de mostrar o login. null = banco fora do ar. */
-async function situacao(): Promise<"vazia" | "logado" | "entrar" | null> {
+async function situacao(): Promise<"logado" | "entrar" | null> {
   try {
-    if ((await tamanhoDaEquipe()) === 0) return "vazia";
+    await tamanhoDaEquipe(); // consulta simples: lança erro se o banco estiver fora do ar
     return (await membroAtual()) ? "logado" : "entrar";
   } catch (erro) {
     console.error("[painel/entrar] banco indisponível:", (erro as Error).message);
@@ -21,7 +21,6 @@ async function situacao(): Promise<"vazia" | "logado" | "entrar" | null> {
 
 export default async function Entrar() {
   const estado = await situacao(); // redirect fica fora do try (ele funciona lançando uma exceção)
-  if (estado === "vazia") redirect("/painel/primeiro-acesso");
   if (estado === "logado") redirect("/painel");
   if (estado === null) {
     return (

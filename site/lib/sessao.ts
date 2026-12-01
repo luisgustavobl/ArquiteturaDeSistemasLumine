@@ -45,7 +45,7 @@ export async function exigirEquipe(): Promise<Membro> {
   return membro;
 }
 
-/** Quantas pessoas existem na equipe (0 = ainda não houve o primeiro acesso). */
+/** Quantas pessoas existem na equipe. Lança erro se o banco estiver fora do ar. */
 export async function tamanhoDaEquipe(): Promise<number> {
   const { count, error } = await clienteAdmin().from("equipe").select("user_id", { count: "exact", head: true });
   if (error) throw new Error(error.message);

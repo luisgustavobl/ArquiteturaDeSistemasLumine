@@ -1,5 +1,6 @@
 "use server";
 
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { clienteSessao, exigirEquipe } from "@/lib/sessao";
 import { normalizarTelefone } from "@/lib/validacao";
@@ -11,7 +12,7 @@ const lista = (bruto: string, separador: RegExp) => bruto.split(separador).map((
 
 /** Gera um id legível a partir do nome: "Ana Júlia" -> "ana-julia". */
 const slug = (nome: string) =>
-  nome.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
+  nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30);
 
 /** Lê e valida os campos do perfil (mesmo formulário para editar e cadastrar). */
 function lerPerfil(form: FormData) {
@@ -40,10 +41,8 @@ function lerPerfil(form: FormData) {
   } as const;
 }
 
-type Db = Awaited<ReturnType<typeof clienteSessao>>;
-
 /** Substitui os serviços que a profissional atende pelos marcados no formulário. */
-async function gravarServicos(db: Db, id: string, servicos: string[]) {
+async function gravarServicos(db: SupabaseClient, id: string, servicos: string[]) {
   const apagar = await db.from("servico_profissional").delete().eq("profissional_id", id);
   if (apagar.error) throw new Error(apagar.error.message);
   if (servicos.length) {

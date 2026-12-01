@@ -350,7 +350,7 @@ button { font: inherit; color: inherit; }
   .galeria { columns: 2; column-gap: 8px; }
   .galeria button { margin-bottom: 8px; }
 }
-.gal-box { position: relative; overflow: hidden; transition: max-height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.gal-box { position: relative; overflow: hidden; }
 .gal-box::after {
   content: ""; position: absolute; inset: auto 0 0; height: min(45%, 320px);
   background: linear-gradient(180deg, transparent, var(--bg) 92%); pointer-events: none; transition: opacity 0.4s;
@@ -369,7 +369,7 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem; min-height: 250px; overflow: hidden;
 }
 .depo::before {
-  content: "C"; position: absolute; top: -0.12em; right: 0.18em; font: 400 9rem/1 var(--f-tit);
+  content: "“"; position: absolute; top: -0.12em; right: 0.18em; font: 400 9rem/1 var(--f-tit);
   color: var(--acc); opacity: 0.22; pointer-events: none;
 }
 .depo blockquote { margin: 0; font: italic 400 clamp(1.1rem, 2.2vw, 1.3rem)/1.45 var(--f-tit); }
@@ -434,14 +434,7 @@ form.agendar h3 { font-size: 1.45rem; }
   margin: 0; padding: 0.7rem 0.9rem; border-left: 3px solid var(--acc); border-radius: 0 10px 10px 0;
   background: var(--areia); font-size: 0.82rem; color: var(--fg-2);
 }
-.campo [aria-invalid="true"] { border-color: var(--erro); }
-.armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.consentimento { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.82rem; color: var(--fg-2); cursor: pointer; }
-.consentimento input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 0.15rem; accent-color: var(--acc); }
-.consentimento a { color: var(--acc-2); text-underline-offset: 3px; }
-.consentimento:has([aria-invalid="true"]) { color: var(--erro); }
 .botao:disabled { opacity: 0.6; cursor: wait; }
-.codigo { margin: 0.1rem 0 0.6rem; font: 500 1.8rem var(--f-tit); letter-spacing: 0.08em; color: var(--acc-2); }
 .erro { margin: 0; font-size: 0.82rem; color: var(--erro); }
 .erro:empty { display: none; }
 .resumo { padding: 1.1rem; border-radius: 12px; background: var(--areia); font-size: 0.9rem; }
@@ -518,7 +511,7 @@ form.agendar h3 { font-size: 1.45rem; }
 :is(.p-app, .p-modal) .nota, .p-entrada .nota { font-size: 0.95rem; color: var(--fg-2); }
 :is(.p-app, .p-modal) .erro, .p-entrada .erro { font-size: 0.95rem; font-weight: 600; }
 
-/* entrar / primeiro acesso */
+/* tela de login */
 .p-entrada { min-height: 100dvh; display: grid; place-items: center; padding: 16px; background: var(--bg); }
 .p-cartao {
   width: min(440px, 100%); display: grid; gap: 1.1rem; padding: clamp(1.4rem, 5vw, 2.2rem);
@@ -555,11 +548,6 @@ form.agendar h3 { font-size: 1.45rem; }
 }
 .p-abas a.ativo { color: var(--acc-2); background: color-mix(in srgb, var(--acc) 16%, transparent); }
 .p-icone { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.p-abas .p-badge { position: absolute; top: 4px; right: calc(50% - 26px); }
-.p-badge {
-  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
-  background: var(--erro); color: #fff; font: 700 0.75rem var(--f-txt); vertical-align: middle;
-}
 .p-conteudo { padding: 1.2rem 16px 2rem; max-width: 1100px; margin: 0 auto; min-width: 0; }
 
 /* computador: barra lateral (topo e abas empilhados à esquerda) */
@@ -582,7 +570,6 @@ form.agendar h3 { font-size: 1.45rem; }
     padding: 0.6rem 1rem; background: none; border-top: 0; box-shadow: none;
   }
   .p-abas a { flex: none; flex-direction: row; justify-content: flex-start; gap: 0.7rem; min-height: 48px; padding: 0 0.9rem; font-size: 1rem; }
-  .p-abas .p-badge { position: static; margin-left: auto; }
   .p-conteudo { grid-column: 2; grid-row: 1 / 3; width: 100%; padding: 2rem clamp(1.5rem, 3vw, 2.5rem) 3rem; margin: 0; }
 }
 
@@ -596,48 +583,15 @@ form.agendar h3 { font-size: 1.45rem; }
 .p-check { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.35rem 0; font-size: 1rem; line-height: 1.4; cursor: pointer; }
 .p-check input { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 0.05rem; accent-color: var(--acc); }
 .p-acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
-.p-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--fg-2); }
-.p-inline select { min-height: 44px; padding: 0.3rem 0.6rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; }
-.botao--whats { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
-.botao--whats:hover { background: #17733e; border-color: #17733e; }
 .botao--perigo { background: transparent; color: var(--erro); border-color: var(--erro); }
 .botao--perigo:hover { background: var(--erro); color: #fff; }
 :is(.p-app, .p-modal) .botao--peq { min-height: 44px; padding: 0.4rem 1rem; font-size: 0.92rem; }
 .p-vazio-grande { margin: 0; padding: 2rem 1rem; text-align: center; color: var(--fg-2); border: 2px dashed var(--borda); border-radius: 14px; }
-.p-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-.p-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.9rem 1rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--borda); }
-.p-lista small { color: var(--fg-2); }
-
-/* agenda (usada só com o agendamento online ligado) */
-.p-grade-pedidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0.8rem; }
-.p-pedido { display: grid; gap: 0.35rem; padding: 1rem; border-radius: 14px; background: var(--bg); border: 1px solid var(--borda); border-left: 5px solid var(--acc); }
-.p-pedido[aria-busy="true"] { opacity: 0.6; }
-.p-pedido header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-.p-pedido header strong { font: 500 1.3rem var(--f-tit); }
-.p-status { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); }
-.p-pedido.st-confirmado { border-left-color: #2e9a5b; }
-.p-pedido.st-confirmado .p-status { color: #2e9a5b; }
-.p-pedido.st-pendente .p-status { color: var(--acc-2); }
-.p-pedido-nome { margin: 0; font-weight: 700; }
-.p-pedido-info, .p-pedido-obs { margin: 0; color: var(--fg-2); font-size: 0.92rem; }
-.p-pedido-obs { font-style: italic; }
-.p-pedido.compacto { padding: 0.7rem; font-size: 0.9rem; }
-.p-semana-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
-.p-semana-nav { display: flex; gap: 0.4rem; }
-.p-semana-nav .chip { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.p-semana { display: grid; gap: 0.6rem; }
-.p-dia { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.7rem; border-radius: 14px; background: var(--bg); border: 1px solid var(--borda); }
-.p-dia h3 { font: 700 0.95rem var(--f-txt); }
-.p-dia h3 span { text-transform: uppercase; letter-spacing: 0.08em; color: var(--acc-2); }
-.p-dia.hoje { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
-.p-dia.fechado { opacity: 0.6; }
-.p-vazio { margin: 0; font-size: 0.9rem; color: var(--fg-2); }
-.p-bloqueio { margin: 0; padding: 0.5rem 0.7rem; border-radius: 10px; background: var(--areia); font-size: 0.9rem; }
-@media (min-width: 1100px) { .p-semana { grid-template-columns: repeat(7, minmax(0, 1fr)); } .p-dia { min-height: 180px; } }
 
 /* preços: um cartão por serviço */
-.p-servico { margin-bottom: 1.6rem; }
-.p-servico-titulo { font-size: 1.6rem; margin: 0 0 0.7rem; }
+.p-servico {
+  padding: 1.2rem; border-radius: 22px; border: 1px solid var(--borda); border-top: 4px solid var(--acc); background: var(--bg);
+}
 .p-tabela-cab { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
 .p-titulo {
   width: 100%; min-height: 50px; padding: 0.4rem 0.8rem; border: 1px solid var(--borda); border-radius: 12px;
@@ -645,8 +599,11 @@ form.agendar h3 { font-size: 1.45rem; }
 }
 .p-profs { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; border: 0; margin: 0; padding: 0; }
 .p-profs legend { margin-bottom: 0.3rem; }
-.p-itens { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.8rem; }
-.p-item { display: grid; gap: 0.8rem; padding: 1rem; border-radius: 14px; background: var(--bg); border: 1px solid var(--borda); }
+.p-itens { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 1.3rem; }
+.p-item {
+  display: grid; gap: 0.8rem; padding: 1rem; border-radius: 14px;
+  background: var(--areia); border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); border-left: 6px solid var(--acc);
+}
 .p-item-topo { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .p-item-num {
   display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 0.6rem; border-radius: 999px;
@@ -677,7 +634,10 @@ form.agendar h3 { font-size: 1.45rem; }
 /* fotos (estilo Instagram) */
 .ig-abas { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 1rem; padding: 0 16px 0.2rem; }
 .ig-abas::-webkit-scrollbar { display: none; }
-.ig-abas .chip { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 1.1rem; font-size: 0.95rem; text-decoration: none; }
+.ig-abas .chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; padding: 0.4rem 1.1rem 0.4rem 0.4rem;
+  font-size: 1rem; font-weight: 600; color: var(--fg); text-decoration: none;
+}
 .ig-abas .chip[aria-current="page"] { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
 .ig-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
 .ig-dica { margin: 0; font-size: 0.95rem; color: var(--fg-2); }
@@ -780,12 +740,7 @@ form.agendar h3 { font-size: 1.45rem; }
 .p-visivel input:focus-visible { outline: 3px solid color-mix(in srgb, var(--acc) 60%, transparent); outline-offset: 2px; }
 
 /* preços: cada serviço num bloco próprio, com cabeçalho e foto do cartão */
-.p-servico {
-  padding: 1.2rem; border-radius: 22px; border: 1px solid var(--borda); border-top: 4px solid var(--acc);
-  background: color-mix(in srgb, var(--acc) 5%, var(--bg));
-}
-.p-servico-cab { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--borda); }
-.p-servico-cab .p-servico-titulo { font-size: clamp(1.8rem, 6vw, 2.2rem); margin: 0; }
+.p-servico-cab { display: flex; align-items: flex-start; gap: 1.1rem; margin-bottom: 1.2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--borda); }
 .p-servico .p-tabela { margin-bottom: 1rem; }
 .p-servico .p-tabela:last-child { margin-bottom: 0; }
 .p-check strong { color: var(--fg); }
@@ -805,7 +760,6 @@ form.agendar h3 { font-size: 1.45rem; }
 .p-tema:hover { color: var(--fg); }
 
 /* abas de Fotos: fotinho redonda + nome */
-.ig-abas .chip { gap: 0.55rem; padding-left: 0.4rem; font-size: 1rem; font-weight: 600; color: var(--fg); }
 .ig-aba-foto {
   display: grid; place-items: center; width: 32px; height: 32px; overflow: hidden; border-radius: 50%;
   background: var(--areia); color: var(--fg-2); font-size: 0.85rem; flex: 0 0 auto;
@@ -813,9 +767,7 @@ form.agendar h3 { font-size: 1.45rem; }
 .ig-aba-foto img { width: 100%; height: 100%; object-fit: cover; }
 .ig-abas .chip[aria-current="page"] .ig-aba-foto { box-shadow: 0 0 0 2px var(--on-acc); }
 
-/* ---------- Preços: layout "Cartões" com as cores do "Contraste" ---------- */
-.p-servico { background: var(--bg); }
-.p-servico-cab { align-items: flex-start; }
+/* nome e descrição do serviço: campos que parecem texto até passar o mouse ou tocar */
 .p-servico-textos { display: grid; gap: 0.4rem; flex: 1; min-width: 0; padding-top: 0.4rem; }
 .p-servico-nome, .p-servico-desc {
   width: 100%; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--fg); padding: 0.2rem 0.5rem;
@@ -830,8 +782,6 @@ form.agendar h3 { font-size: 1.45rem; }
 .p-tabela + .p-tabela, .p-removida + .p-tabela, .p-tabela + .p-removida {
   margin-top: 2rem; padding-top: 2rem; border-top: 2px dashed color-mix(in srgb, var(--acc) 45%, var(--borda));
 }
-.p-itens { gap: 1.3rem; }
-.p-item { background: var(--areia); border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); border-left: 6px solid var(--acc); }
 .p-item .campo label { color: var(--acc-2); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .p-item .campo input, .p-item .campo select { background: var(--bg-2); border-color: color-mix(in srgb, var(--fg) 25%, transparent); }
 .p-nova-tabela { margin-top: 1.4rem; }
@@ -872,3 +822,56 @@ form.agendar h3 { font-size: 1.45rem; }
 
 /* Preços: espaço entre "+ Novo serviço" e o primeiro serviço */
 .p-novo ~ .p-pilha { margin-top: 1.8rem; }
+
+/* ---------- Agendamento online (só aparece com AGENDAMENTO_ONLINE = true em lib/recursos.ts) ---------- */
+.campo [aria-invalid="true"] { border-color: var(--erro); }
+.armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.consentimento { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.82rem; color: var(--fg-2); cursor: pointer; }
+.consentimento input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 0.15rem; accent-color: var(--acc); }
+.consentimento a { color: var(--acc-2); text-underline-offset: 3px; }
+.consentimento:has([aria-invalid="true"]) { color: var(--erro); }
+.codigo { margin: 0.1rem 0 0.6rem; font: 500 1.8rem var(--f-tit); letter-spacing: 0.08em; color: var(--acc-2); }
+.p-abas .p-badge { position: absolute; top: 4px; right: calc(50% - 26px); }
+.p-badge {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  background: var(--erro); color: #fff; font: 700 0.75rem var(--f-txt); vertical-align: middle;
+}
+@media (min-width: 900px) { .p-abas .p-badge { position: static; margin-left: auto; } }
+.p-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--fg-2); }
+.p-inline select { min-height: 44px; padding: 0.3rem 0.6rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; }
+.botao--whats { background: #1f8f4e; border-color: #1f8f4e; color: #fff; }
+.botao--whats:hover { background: #17733e; border-color: #17733e; }
+.botao--perigo { background: transparent; color: var(--erro); border-color: var(--erro); }
+.botao--perigo:hover { background: var(--erro); color: #fff; }
+:is(.p-app, .p-modal) .botao--peq { min-height: 44px; padding: 0.4rem 1rem; font-size: 0.92rem; }
+.p-vazio-grande { margin: 0; padding: 2rem 1rem; text-align: center; color: var(--fg-2); border: 2px dashed var(--borda); border-radius: 14px; }
+.p-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.p-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.9rem 1rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--borda); }
+.p-lista small { color: var(--fg-2); }
+
+/* agenda (usada só com o agendamento online ligado) */
+.p-grade-pedidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0.8rem; }
+.p-pedido { display: grid; gap: 0.35rem; padding: 1rem; border-radius: 14px; background: var(--bg); border: 1px solid var(--borda); border-left: 5px solid var(--acc); }
+.p-pedido[aria-busy="true"] { opacity: 0.6; }
+.p-pedido header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.p-pedido header strong { font: 500 1.3rem var(--f-tit); }
+.p-status { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); }
+.p-pedido.st-confirmado { border-left-color: #2e9a5b; }
+.p-pedido.st-confirmado .p-status { color: #2e9a5b; }
+.p-pedido.st-pendente .p-status { color: var(--acc-2); }
+.p-pedido-nome { margin: 0; font-weight: 700; }
+.p-pedido-info, .p-pedido-obs { margin: 0; color: var(--fg-2); font-size: 0.92rem; }
+.p-pedido-obs { font-style: italic; }
+.p-pedido.compacto { padding: 0.7rem; font-size: 0.9rem; }
+.p-semana-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.p-semana-nav { display: flex; gap: 0.4rem; }
+.p-semana-nav .chip { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.p-semana { display: grid; gap: 0.6rem; }
+.p-dia { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.7rem; border-radius: 14px; background: var(--bg); border: 1px solid var(--borda); }
+.p-dia h3 { font: 700 0.95rem var(--f-txt); }
+.p-dia h3 span { text-transform: uppercase; letter-spacing: 0.08em; color: var(--acc-2); }
+.p-dia.hoje { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+.p-dia.fechado { opacity: 0.6; }
+.p-vazio { margin: 0; font-size: 0.9rem; color: var(--fg-2); }
+.p-bloqueio { margin: 0; padding: 0.5rem 0.7rem; border-radius: 10px; background: var(--areia); font-size: 0.9rem; }
+@media (min-width: 1100px) { .p-semana { grid-template-columns: repeat(7, minmax(0, 1fr)); } .p-dia { min-height: 180px; } }

@@ -18,7 +18,7 @@ const CHAVE_RASCUNHO = "painel-precos-rascunho";
 
 /** "Unhas em Gel" -> "unhas-em-gel" (id do serviço). */
 const slug = (texto: string) =>
-  texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "servico";
+  texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "servico";
 
 const ler = <T,>(chave: string): T | null => {
   try { return JSON.parse(localStorage.getItem(chave) ?? "null") as T | null; } catch { return null; }
@@ -27,17 +27,16 @@ const gravar = (chave: string, valor: unknown) => {
   try { if (valor == null) localStorage.removeItem(chave); else localStorage.setItem(chave, JSON.stringify(valor)); } catch { /* sem armazenamento */ }
 };
 
-/** Monta o que mudou em relação ao banco, no formato da ação salvarPrecos. */
-function diferencas(estado: Estado, base: Estado): AlteracoesPrecos {
-  const servicoBase = new Map(base.servicos.map((s) => [s.id, s]));
-  const tabelaBase = new Map(base.tabelas.map((t) => [t.id, JSON.stringify(t)]));
+/** Monta o pacote da ação salvarPrecos: a página inteira (o banco regrava cada tabela). */
+function paraSalvar(estado: Estado): AlteracoesPrecos {
   return {
-    servicos: estado.servicos
-      .filter((s) => s.novo || s.nome !== servicoBase.get(s.id)?.nome || s.descricao !== servicoBase.get(s.id)?.descricao)
-      .map((s) => ({ id: s.id, nome: s.nome, descricao: s.descricao, novo: !!s.novo })),
+    servicos: estado.servicos.map((s) => ({ id: s.id, nome: s.nome, descricao: s.descricao, novo: s.novo === true })),
     tabelas: estado.tabelas
-      .filter((t) => !t.removida && (t.nova || JSON.stringify(t) !== tabelaBase.get(t.id)))
-      .map(({ removida: _, nova, ...t }) => ({ ...t, nova: !!nova })),
+      .filter((t) => !t.removida)
+      .map((t) => ({
+        id: t.id, servicoId: t.servicoId, titulo: t.titulo, profissionais: t.profissionais, itens: t.itens,
+        nova: t.nova === true,
+      })),
     removidas: estado.tabelas.filter((t) => t.removida && !t.nova).map((t) => t.id),
   };
 }
@@ -103,7 +102,7 @@ export default function EditorPrecos({ servicos, tabelas, profissionais }: Props
     setMensagem({});
     iniciar(async () => {
       acabouDeSalvar.current = true;
-      const r = await salvarPrecos(diferencas(estado, base));
+      const r = await salvarPrecos(paraSalvar(estado));
       if (r.erro) acabouDeSalvar.current = false;
       else gravar(CHAVE_RASCUNHO, null);
       setMensagem(r);
